@@ -1,0 +1,179 @@
+:root {
+  --pb-canvas: #f6f2eb;
+  --pb-surface: #fdfbf7;
+  --pb-surface-soft: #efeae1;
+  --pb-glass: rgba(253, 251, 247, 0.78);
+  --pb-glass-btn: rgba(255, 255, 255, 0.65);
+  --pb-ink: #1c1917;
+  --pb-muted: #78716c;
+  --pb-hairline: rgba(28, 25, 23, 0.08);
+  --pb-hairline-strong: rgba(28, 25, 23, 0.14);
+  --pb-terracotta: #c85a32;
+  --pb-terracotta-soft: rgba(200, 90, 50, 0.11);
+  --pb-sage: #4d6b53;
+  --pb-sage-soft: rgba(77, 107, 83, 0.12);
+  --pb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--pb-canvas);
+  background-image: radial-gradient(
+      at 12% 8%,
+      rgba(200, 90, 50, 0.045) 0px,
+      transparent 48%
+    ),
+    radial-gradient(at 88% 12%, rgba(77, 107, 83, 0.04) 0px, transparent 42%);
+  background-attachment: fixed;
+  color: var(--pb-ink);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial serif italic utility */
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Pinterest / Cosmos-inspired responsive Masonry Grid */
+.pin-masonry {
+  column-count: 1;
+  column-gap: 20px;
+}
+
+@media (min-width: 580px) {
+  .pin-masonry {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 900px) {
+  .pin-masonry {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1200px) {
+  .pin-masonry {
+    column-count: 4;
+  }
+}
+
+.pin-masonry-item {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin-bottom: 20px;
+  display: inline-block;
+  width: 100%;
+  animation: pinFadeUp 0.55s var(--pb-ease) both;
+}
+
+@keyframes pinFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Warm cream skeleton shimmer */
+@keyframes creamShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.cream-skeleton {
+  background: linear-gradient(90deg, #ede7dc 25%, #f8f5ef 50%, #ede7dc 75%);
+  background-size: 200% 100%;
+  animation: creamShimmer 1.6s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal filter chips */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle glass reveal on PinCard image hover */
+.pin-card-media:hover .pin-card-overlay,
+.pin-card-media:focus-within .pin-card-overlay {
+  opacity: 1;
+}
+
+.pin-card-media:hover .pin-card-nav {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.pin-card-media:hover .pin-card-img {
+  transform: scale(1.035);
+}
+
+.pin-card-img {
+  transition: transform 0.55s var(--pb-ease), opacity 0.3s ease;
+}
+
+.pin-card-overlay {
+  opacity: 0;
+  transition: opacity 0.25s var(--pb-ease);
+}
+
+.pin-card-nav {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.92);
+  transition: all 0.25s var(--pb-ease);
+}
+
+@media (hover: none) {
+  .pin-card-overlay {
+    opacity: 1;
+  }
+  .pin-card-nav {
+    opacity: 0.92;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+/* Tactile glass button hover helper */
+.pb-press {
+  transition: all 0.25s var(--pb-ease);
+}
+
+.pb-press:active {
+  transform: scale(0.96);
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(200, 90, 50, 0.18);
+  color: #1c1917;
+}
